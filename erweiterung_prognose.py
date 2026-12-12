@@ -72,7 +72,7 @@ def prognose(spalte, titel_text, y_label, dateiname, ist_zaehldaten=True):
     plt.plot(df["jahr"], schnitt_10j, color="darkred", linewidth=2.5, label="Gleitender 10-Jahres-Durchschnitt")
 
     plt.fill_between(df_zukunft["jahr"], df_zukunft["band_unten"], df_zukunft["band_oben"],
-                     color="moccasin", alpha=0.6, label="80%-Unsicherheitsband (erweitert)")
+                     color="moccasin", alpha=0.6, label="80%-Unsicherheitsband (aus Backtest)")
     plt.plot(df_zukunft["jahr"], df_zukunft["prognose"],
              color="darkorange", linestyle="--", linewidth=2, label="Prognose (2027–2040)")
 
