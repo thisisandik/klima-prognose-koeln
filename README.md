@@ -25,8 +25,6 @@ Aus den DWD-Rohdaten werden die jährlichen Kennzahlen aggregiert und zunächst 
 | **2035** | 20,6 Tage | 14,6 bis 32,0 Tage |
 | **2040** | 22,8 Tage | 16,7 bis 34,2 Tage |
 
-Tropennächte (Tiefstwert ≥ 20 °C) treten an der Flughafenstation kaum auf (höchstens 3 pro Jahr) und werden nicht prognostiziert.
-
 ### Erweiterung: Extreme Hitze (≥ 35 °C) & Jahreshöchsttemperatur
 Über eine parametrisierte Auswertungsfunktion (`erweiterung_prognose.py`) wurden zusätzlich die Tage ab 35 °C sowie die Jahreshöchsttemperatur modelliert:
 
@@ -46,6 +44,8 @@ Tropennächte (Tiefstwert ≥ 20 °C) treten an der Flughafenstation kaum auf (h
 | **2035** | 37,5 °C | 36,1 bis 40,1 °C |
 | **2040** | 37,9 °C | 36,5 bis 40,5 °C |
 
+* **Tropennächte (Tiefstwert ≥ 20 °C):** treten an der Flughafenstation kaum auf (höchstens 3 pro Jahr) und werden nicht prognostiziert.
+
 ## Grenzen der Analyse
 * **Standort der Wetterstation:** Die Station liegt am Flughafen Köln/Bonn am Stadtrand. In der dicht bebauten Kölner Innenstadt ist es durch den städtischen Wärmeinseleffekt oft noch heißer – besonders nachts.
 * **Stationsverlegungen:** Laut DWD-Metadaten wurde die Messstation mehrfach versetzt (unter anderem 1970 und 1989), was langfristige Temperaturtrends leicht beeinflussen kann.
@@ -62,7 +62,7 @@ Benötigt wird Python (ab 3.10) mit folgenden Bibliotheken:
 ```bash
 python -m pip install pandas matplotlib scikit-learn scipy
 ```
-Lade die historischen und aktuellen Tageswerte (`KL`) für die Station Köln/Bonn vom [DWD Open Data Server](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/ (mit den Unterordnern historical/ und recent/)) herunter und lege beide `.zip`-Dateien unverändert in den Ordner `rohdaten/`.
+Lade die historischen und aktuellen Tageswerte (`KL`) für die Station Köln/Bonn vom [DWD Open Data Server](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/) herunter (Unterordner `historical/` und `recent/`) und lege beide `.zip`-Dateien unverändert in den Ordner `rohdaten/`.
 
 ### Ablauf der Skripte
 1. `daten.py`: Liest die DWD-ZIP-Archive aus dem Ordner `rohdaten/` direkt ohne Entpacken ein und bereinigt Dubletten.
