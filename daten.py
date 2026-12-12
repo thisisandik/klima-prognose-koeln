@@ -10,7 +10,7 @@ def lade_dwd_zip(zip_pfad):
     raise FileNotFoundError(f"Keine Produktdatei in {zip_pfad}")
 
 def lade_daten():
-    zip1 = "rohdaten/tageswerte_KL_02667_19570701_20251231_hist.zip2" 
+    zip1 = "rohdaten/tageswerte_KL_02667_19570701_20251231_hist.zip" 
     zip2 = "rohdaten/tageswerte_KL_02667_akt.zip"
 
     df_hist = lade_dwd_zip(zip1)
