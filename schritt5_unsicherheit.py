@@ -29,8 +29,8 @@ print("=== BACKTEST (2011 - 2026) ===")
 print(f"Treffer im reinen Poisson-80%-Band: {treffer_poisson} von {len(test)} Jahren (Soll: ca. 13)")
 
 abweichungen = test["tage_ab_30"] - test["vorhersage"]
-puffer_unten = np.quantile(abweichungen, 0.10)  # typischerweise negativ (z.B. -5 Tage)
-puffer_oben = np.quantile(abweichungen, 0.90)   # typischerweise positiv (z.B. +11 Tage)
+puffer_unten = np.quantile(abweichungen, 0.10)
+puffer_oben = np.quantile(abweichungen, 0.90)
 
 print(f"Empirische Korrektur aus Testjahren: {puffer_unten:+.1f} bis {puffer_oben:+.1f} Tage")
 print("-" * 55)
@@ -73,16 +73,15 @@ plt.figure(figsize=(13, 6))
 plt.bar(df["jahr"], df["tage_ab_30"], color="lightcoral", alpha=0.85, label="Gemessene heiße Tage (1958–2026)")
 plt.plot(df["jahr"], df["schnitt_10j"], color="darkred", linewidth=2.5, label="Gleitender 10-Jahres-Durchschnitt")
 
-plt.bar(df_zukunft["jahr"], df_zukunft["prognose"], color="sandybrown", alpha=0.5, label="Prognose (Mittelwert 2027–2040)")
 plt.fill_between(
     df_zukunft["jahr"], 
     df_zukunft["band_unten"], 
     df_zukunft["band_oben"], 
     color="moccasin", 
     alpha=0.6, 
-    label="80%-Unsicherheitsband (erweitert)"
+    label="80-%-Unsicherheitsband (aus Backtest)"
 )
-plt.plot(df_zukunft["jahr"], df_zukunft["prognose"], color="darkorange", linestyle="--", linewidth=2)
+plt.plot(df_zukunft["jahr"], df_zukunft["prognose"], color="darkorange", linestyle="--", linewidth=2, label="Prognose (Mittelwert 2027–2040)")
 
 plt.axvline(x=2026.5, color="gray", linestyle=":", linewidth=1.5)
 
