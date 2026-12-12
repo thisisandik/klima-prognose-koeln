@@ -2,3 +2,4 @@ rohdaten/
 __pycache__/
 .venv/
 *.pyc
+.vscode/

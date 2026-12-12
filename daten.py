@@ -7,10 +7,10 @@ def lade_dwd_zip(zip_pfad):
             if "produkt_klima_tag" in dateiname:
                 with archiv.open(dateiname) as datei:
                     return pd.read_csv(datei, sep=";", skipinitialspace=True, na_values=["-999"])
+    raise FileNotFoundError(f"Keine Produktdatei in {zip_pfad}")
 
 def lade_daten():
-    # Deine angepassten Pfade aus dem Ordner rohdaten hier eintragen!
-    zip1 = "rohdaten/tageswerte_KL_02667_19570701_20251231_hist.zip" 
+    zip1 = "rohdaten/tageswerte_KL_02667_19570701_20251231_hist.zip2" 
     zip2 = "rohdaten/tageswerte_KL_02667_akt.zip"
 
     df_hist = lade_dwd_zip(zip1)
