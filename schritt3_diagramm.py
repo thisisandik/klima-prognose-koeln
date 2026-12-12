@@ -3,13 +3,12 @@ import matplotlib.pyplot as plt
 
 df = pd.read_csv("ergebnisse/jahreswerte.csv")
 
-df = df[df["jahr"] > 1957]
+df = df[df["jahr"] > 1957].copy()
 
 df["schnitt_10j"] = df["tage_ab_30"].rolling(10).mean()
 
 plt.figure(figsize=(12, 6))
 
-# farben = ["mediumseagreen" if tage < 10 else "lightcoral" for tage in df["tage_ab_30"]]
 farben = "lightcoral"
 plt.bar(df["jahr"], df["tage_ab_30"], color=farben, alpha=0.7, label="Heiße Tage (≥ 30 °C) pro Jahr")
 
