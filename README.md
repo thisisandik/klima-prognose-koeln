@@ -25,10 +25,12 @@ Aus den DWD-Rohdaten werden die jährlichen Kennzahlen aggregiert und zunächst 
 | **2035** | 20,6 Tage | 14,6 bis 32,0 Tage |
 | **2040** | 22,8 Tage | 16,7 bis 34,2 Tage |
 
+Tropennächte (Tiefstwert ≥ 20 °C) treten an der Flughafenstation kaum auf (höchstens 3 pro Jahr) und werden nicht prognostiziert.
+
 ### Erweiterung: Extreme Hitze (≥ 35 °C) & Jahreshöchsttemperatur
 Über eine parametrisierte Auswertungsfunktion (`erweiterung_prognose.py`) wurden zusätzlich die Tage ab 35 °C sowie die Jahreshöchsttemperatur modelliert:
 
-* **Wüstentage (≥ 35 °C):** Während Tage über 35 °C bis in die 1990er-Jahre nur vereinzelt auftraten (Trainings-Schnitt `0,5` Tage/Jahr), zeigt das Poisson-Modell einen deutlichen Anstieg und senkt den Backtest-MAE gegenüber dem historischen Durchschnitt von **2,11** auf **1,78 Tage** (`ergebnisse/prognose_35_grad.png`):
+* **Wüstentage (≥ 35 °C):** Während Tage über 35 °C bis 2010 im Schnitt nur 0,5 Tage pro Jahr nur vereinzelt auftraten (Trainings-Schnitt `0,5` Tage/Jahr), zeigt das Poisson-Modell einen deutlichen Anstieg und senkt den Backtest-MAE gegenüber dem historischen Durchschnitt von **2,11** auf **1,78 Tage** (`ergebnisse/prognose_35_grad.png`):
 
 | Jahr | Prognose (Mittelwert) | Erweitertes 80-%-Band |
 | :--- | :---: | :---: |
@@ -60,7 +62,7 @@ Benötigt wird Python (ab 3.10) mit folgenden Bibliotheken:
 ```bash
 python -m pip install pandas matplotlib scikit-learn scipy
 ```
-Lade die historischen und aktuellen Tageswerte (`KL`) für die Station Köln/Bonn vom [DWD Open Data Server](https://dwd.de) herunter und lege beide `.zip`-Dateien unverändert in den Ordner `rohdaten/`.
+Lade die historischen und aktuellen Tageswerte (`KL`) für die Station Köln/Bonn vom [DWD Open Data Server](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/ (mit den Unterordnern historical/ und recent/)) herunter und lege beide `.zip`-Dateien unverändert in den Ordner `rohdaten/`.
 
 ### Ablauf der Skripte
 1. `daten.py`: Liest die DWD-ZIP-Archive aus dem Ordner `rohdaten/` direkt ohne Entpacken ein und bereinigt Dubletten.
@@ -80,3 +82,4 @@ python schritt4_prognose.py
 python schritt5_unsicherheit.py
 python erweiterung_prognose.py
 ```
+
